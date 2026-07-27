@@ -1,0 +1,261 @@
+Deleting duplicate records from PGAdmin>>>
+WITH duplicate_records AS (
+    SELECT reportid, workbench_id,
+           ROW_NUMBER() OVER (PARTITION BY reportid, workbench_id ORDER BY extracteddate DESC) as row_num
+    FROM "SSRS".reports
+)
+DELETE FROM "SSRS".reports
+WHERE (reportid, workbench_id) IN (
+    SELECT reportid, workbench_id
+    FROM duplicate_records
+    WHERE row_num > 1
+);
+
+
+
+select report_id,count(1) from powerbi.md_reports
+Group by report_id having count(1) >1
+
+
+
+SELECT *,concat(report_id,'_',workbench_id) 
+AS UniqueReportIdentifier  FROM powerbi.md_dax
+
+
+
+
+SELECT concat(reportid,'_',workbench_id) 
+AS UniqueReportIdentifier,count(1)
+ FROM "SSRS".reports group by  concat(reportid,'_',workbench_id) having count(1)>1 
+
+
+
+SELECT COLUMN_NAME
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'SSRS' AND TABLE_NAME = 's_executionlogstorage';
+
+
+SELECT concat(reportid,'_',workbench_id) 
+AS UniqueReportIdentifier,count(1)
+ FROM powerbi.md_reports group by  concat(reportid,'_',workbench_id) having count(1)>1 
+
+
+
+SELECT lastrefresh->>'serviceExceptionJson'
+FROM powerbi.service_capacity_refreshable
+WHERE id='0041aea1-3914-4ee7-b5e2-adcce0306b5f';
+
+
+
+select TABLE_NAME, COLUMN_NAME, DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE  TABLE_SCHEMA = 'powerbi' and COLUMN_NAME like '%storage%';
+
+
+
+Reconsile
+
+=countif(l1:l10,G4)
+
+To freeze
+=countif($l$1:$l$10,G4)
+
+
+
+
+
+To concat cells in the Excel file where we are inserting into any data base use below formulae in Excel>>>
+
+=CONCAT("'","(","'",A2,"'",",","'",B2,"'",",","'",C2,"'",",","'",D2,"'",",","'",E2,"'",",","'",F2,"'",",","'",G2,"'",",","'",H2,"'",",","'",I2,"'",",","'",J2,"'",")","'")
+
+
+
+courses to learn 
+---------------------------
+2) Power BI Free or Paid in Telugu #PowerBI , #PowerBITelugu
+
+
+
+
+
+
+
+MICROSOFT DP-600 - Implementing Analytics Solutions Using Microsoft Fabric (beta) : Free Premium Exam Material | CertyIQ
+
+
+Maven Data analytics For PL 300
+
+
+Microsoft Power BI: PL-300 Certification Prep (Data Analyst)
+
+Microsoft Power BI Desktop: Advanced DAX for Data Analysis
+
+
+
+
+Centene :
+ 
+Microsoft Power BI with Desktop Training Course | Udemy Business
+
+
+Course: Power BI - Build this UX/UI Designed Modern Desktop Report | Udemy Business
+
+
+Microsoft Power BI Desktop: Advanced DAX for Data Analysis | Udemy Business
+
+
+
+
+
+Static and Dynamic RLS 
+ 
+Object level security--- Ignore
+ 
+Bookmarks and Page Navigation - when to use which feature -- Done
+ 
+Best Practices - General and Data Modelling 
+
+
+
+Mastering Power BI Bookmarks -- Done
+
+
+2 ways to reduce your Power BI dataset size and speed up refresh -- Done
+
+
+Practice Assessment | Microsoft Learn--- pl 300 practice test
+--------------------------------------------------------------------
+
+
+Q- You manage a Power BI workspace in shared capacity. The workspace contains a dataset named DS1.
+You plan to schedule the refresh of DS1.
+What is the maximum number of data refreshes per day?
+
+
+Ans  - >    8
+
+Q- You manage a Power BI workspace in a shared capacity. The workspace contains a dataset named DS1. You plan to schedule a refresh of DS1. What is the number of consecutive refresh failures of DS1 that will automatically disable the refresh schedule?
+
+Ans  - >    4
+
+
+
+Q-  You need to improve your Q&A search capabilities for end-users.
+
+✅ 1. Add a linguistic schema to the dataset
+✅ 2. Add synonyms to model fields
+
+
+Q- Which two data types can be used to display a continuous axis on a visual? Each correct answer presents a complete solution
+
+✅ 1. Date/time
+✅ 2. Numeric
+
+
+Q- In Power BI Desktop, you need to create a role. Which two interfaces can you use? Each correct answer presents a complete solution
+
+• ✔️ Data view
+• ✔️ Model view
+
+
+
+Q- You manage a Power BI workspace in shared capacity. The workspace contains a report that uses a dataset named DS1.
+You need to implement an incremental refresh of DS1.
+What should you do first?
+
+
+Ans - In Power BI Desktop, define filter parameters.
+
+
+Q- You have a row level security role (RLS) in a dataset called User Security Group. This role needs to filter a RLS table that contains a column with the emails of users in the following format:
+name@company.com
+Which function should be used in the code for the RLS role to match the users Microsoft Entra ID login credentials with the emails contained in the RLS table column?
+
+
+✔️ USERPRINCIPALNAME()
+
+
+
+Q- You have a collection of datasets and reports.
+You need to share the datasets and report together. This solution must NOT send any email notifications to internal users after sharing.
+What should you create in the Power BI Service?
+
+✅ Create a Power BI app
+
+
+Q- 
+You have several on-premises Microsoft SQL Server databases.
+You need to provide Power BI Service users access to the data sources without exposing the database servers directly to the internet.
+The solution must minimize the configurations that must be performed by each user.
+What should you deploy?
+
+Ans 
+an on-premises data gateway
+
+Q- 
+You need to develop a quick measure in Power BI Desktop.
+Which two elements can you use?
+
+Ans- Fields and Calculations 
+
+Q-  Current Inventory Count returns only the current total number of inventory items, rather than the sum of all inventory items that includes item counts from previous days.
+
+Current Inventory Count =
+CALCULATE (
+    SUM ( 'Warehouse'[Inventory Count] ))
+
+Ans-  Last Date
+
+Q-  You plan to run Power BI Desktop Performance Analyzer.
+You need to ensure that the data engine cache will NOT impact the test results without restarting Power BI Desktop.
+What should you do first?
+
+✅  Connect DAX Studio to the data model.
+
+
+ Q-  The #duration function of the M language allows you to specify the datetime values that will be entered into individual rows of a date table. The #date function creates a date value based on the date parameters you specify. The List.Combine() combines multiple lists into one. List.Durations returns a list of count duration values, rather than dates.
+
+
+Q- 
+The storage mode of a table in Power BI Desktop is configurable from the Model view, not the Data or Report view. Page view is an option available from within the Report view.
+
+Q- You have multiple Excel files stored in a folder synced with OneDrive for Business. You need to import data from the files. The solution must NOT use a data gateway. Which type of connector should you use?
+
+✅ SharePoint folder
+
+
+Note :-
+
+	1. Unpivot -- Rows to Columns 
+	2. Pivot -- Column to Rows
+
+Q- 
+You have a query that has a column named Country and columns for each month of sales data. The names of the sales data columns use a format of Month Year, for example January 2022. The month columns contain the Sales Amount values for each month.
+You need to reshape the table to have all sales amount values in a single column.
+A new column should also be added and contain the relevant month year for each row of data.
+What should you do from the Power Query Editor?
+
+ANS -Select the Country column and then select Unpivot Other Columns.
+This answer is correct.
+
+Selecting Unpivot Other Columns will unpivot all current and future month/year columns into a new sales data column. Transposing treats rows as columns, and columns as rows. It will not create a single sales data column. Selecting Unpivot Columns in the first sales data column will successfully unpivot these columns into a new single column for sales data, but the other sales month/year columns will not be included in the new sales column. Pivoting the data takes values on rows in a column and turns them into new columns.
+
+Q- The fact table includes a SalesDate column formatted as a Date data type. Auto date/time setting is disabled in both global and current file options.
+You load the fact table into Power BI Desktop.
+You need to ensure that you are able to analyze data on a yearly, quarterly, monthly, weekly, and daily basis. Your solution must minimize the model size and administrative effort.
+What should you do?
+
+
+Ans- Add a separate date dimension table.
+
+
+
+Q-  You connect Power Query Editor to a database table.
+You need to remove the Row ID column. Your solution must ensure that new columns do NOT display in the table model during a scheduled refresh in the future.
+What transformation should you use?
+
+Ans-  Use the Select Columns command and chose the columns to keep.
+
+
+
+
