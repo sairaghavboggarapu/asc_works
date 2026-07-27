@@ -1,0 +1,28 @@
+connect to Power BI Desktop file "Sales Semantic Model"
+ 
+1. RELATIONSHIPS
+ 
+Identify and create all relationships based on matching column names and data types. Choose appropriate cardinality and cross-filter direction. Flag any ambiguous ones and skip them.
+ 
+2. DATE TABLE
+ 
+Identify the date column in my fact table, create a full Date table with columns for Date, Year, Quarter, Month Number, Month Name, Week Number, Day of Week Name, and Is Weekend. Set the date range from the min to max of the date column found. Mark it as a Date Table and create a relationship to the fact table.
+ 
+3. DAX MEASURES
+Analyze the columns in my fact table and automatically create relevant business measures including totals, counts, averages, and ratios. Group them into logical display folders based on the type of measure.
+ 
+4. COLUMN & MEASURE DESCRIPTIONS
+ 
+Add plain English descriptions to every table, column, and measure in the model. For DAX measures, include what it calculates and an explanation of the logic.
+ 
+6. RLS
+ 
+Analyze the model and suggest and create appropriate RLS roles based on any geography or category columns found (e.g. Country, Region, Category). Use USERPRINCIPALNAME() for dynamic filtering
+ 
+7. Fixing Errors
+ 
+Check for any measures with errors and fix them
+ 
+8. Best Practices
+ 
+Analyze my entire semantic model against Power BI modeling best practices. For each best practice, tell me whether it is followed or not. Then automatically fix all violations found
